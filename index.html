@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add to Cart Demo</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 300px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #111827;
+        }
+
+        .product {
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #f9fafb;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+
+        .product.selected {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+            color: #166534;
+        }
+
+        button {
+            background-color: #22c55e;
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            opacity: 0.6;
+        }
+
+        button:enabled {
+            opacity: 1;
+        }
+
+        #msg {
+            margin-top: 20px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Online Grocery App</h2>
+
+    <div class="product" id="milk" onclick="selectMilk()">
+        🥛 Milk
+    </div>
+
+    <button id="addBtn" onclick="addToCart()" disabled>
+        Add to Cart
+    </button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+let isSelected = false;
+
+function selectMilk() {
+    const milk = document.getElementById("milk");
+    const btn = document.getElementById("addBtn");
+
+    isSelected = true;
+    milk.classList.add("selected");
+    btn.disabled = false;
+
+    document.getElementById("msg").innerText = "Milk selected.";
+}
+
+function addToCart() {
+    if (isSelected) {
+        document.getElementById("msg").innerText =
+            "✔ Milk added to cart successfully!";
+    }
+}
+</script>
+
+</body>
+</html>
